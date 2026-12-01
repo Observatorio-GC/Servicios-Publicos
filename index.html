@@ -20,7 +20,9 @@
             margin: 0;
         }
         </style>
-        <title></title>
+        <title>Plan de Trabajo Servicios Públicos</title>
+         <!-- Icono -->
+         <link rel="icon" href="./images/favicon1.ico">
     </head>
     <body>
         <div id="map">
@@ -52,9 +54,9 @@
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[-32.96238933363384,-68.91778678590501],[-32.89709692533459,-68.79295239762712]]);
+        }).fitBounds([[-32.961493517087234,-68.90817164339393],[-32.89738982105699,-68.7715926982114]]);
         var hash = new L.Hash(map);
-        map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
+        map.attributionControl.setPrefix('<a href="https://github.com/tomchadwin/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
         // remove popup's row if "visible-with-data"
         function removeEmptyRowsFromPopupContent(content, feature) {
@@ -79,20 +81,9 @@
                 var src = imgTd.getAttribute('src');
                 if (/\.(jpg|jpeg|png|gif|bmp|webp|avif)$/i.test(src)) {
                     popup._contentNode.classList.add('media');
-                    var img = popup._contentNode.querySelector('td img');
-                    if (img) {
-                        // If already loaded (cache), update immediately
-                        if (img.complete && img.naturalHeight > 0) {
-                            popup.update();
-                        } else {
-                            img.addEventListener('load', function() {
-                                popup.update();
-                            });
-                            img.addEventListener('error', function() {
-                                popup.update();
-                            });
-                        }
-                    }
+                    setTimeout(function() {
+                        popup.update();
+                    }, 10);
                 } else if (/\.(mp3|wav|ogg|aac)$/i.test(src)) {
                     var audio = document.createElement('audio');
                     audio.controls = true;
@@ -159,9 +150,6 @@
         map.addLayer(layer_OpenStreetMap_0);
         function pop_LimiteGC_1(feature, layer) {
             var popupContent = '<table>\
-                    <tr>\
-                        <td class="visible-with-data" id="text" colspan="2"><strong>text</strong><br />' + (feature.properties['text'] !== null ? autolinker.link(String(feature.properties['text']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
 			layer.on('popupopen', function(e) {
@@ -226,7 +214,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.7,
                 fillColor: 'rgba(225,89,137,1.0)',
                 interactive: true,
             }
@@ -277,7 +265,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.7,
                 fillColor: 'rgba(254,120,16,1.0)',
                 interactive: true,
             }
@@ -325,7 +313,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.7,
                 fillColor: 'rgba(69,0,169,1.0)',
                 interactive: true,
             }
@@ -373,7 +361,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.7,
                 fillColor: 'rgba(243,58,63,1.0)',
                 interactive: true,
             }
@@ -421,7 +409,7 @@
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
-                fillOpacity: 1,
+                fillOpacity: 0.7,
                 fillColor: 'rgba(0,115,148,1.0)',
                 interactive: true,
             }
@@ -460,7 +448,7 @@
         }
 
         var pattern_BacheosEnejecucion_7_0 = new L.StripePattern({
-            weight: 0.3,
+            weight: 1.3,
             spaceWeight: 2.0,
             color: '#e15989',
             opacity: 1.0,
@@ -527,7 +515,7 @@
         }
 
         var pattern_LuminariasEnejecucion_8_0 = new L.StripePattern({
-            weight: 0.3,
+            weight: 1.3,
             spaceWeight: 2.0,
             color: '#fe7810',
             opacity: 1.0,
@@ -591,7 +579,7 @@
         }
 
         var pattern_PinturavialEnejecucion_9_0 = new L.StripePattern({
-            weight: 0.3,
+            weight: 1.3,
             spaceWeight: 2.0,
             color: '#4500a9',
             opacity: 1.0,
@@ -655,7 +643,7 @@
         }
 
         var pattern_AsfaltoEnejecucion_10_0 = new L.StripePattern({
-            weight: 0.3,
+            weight: 1.3,
             spaceWeight: 2.0,
             color: '#f33a3f',
             opacity: 1.0,
@@ -719,7 +707,7 @@
         }
 
         var pattern_ObrasCivilesEnejecucion_11_0 = new L.StripePattern({
-            weight: 0.3,
+            weight: 1.3,
             spaceWeight: 2.0,
             color: '#007394',
             opacity: 1.0,
